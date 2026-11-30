@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AttachFile
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Description
@@ -48,6 +49,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -143,6 +145,14 @@ fun CandidataFormScreen(
                 error = estado.nombre.error,
                 capitalization = KeyboardCapitalization.Words
             )
+            TextButton(
+                onClick = viewModel::generarNombreFicticio,
+                modifier = Modifier.padding(start = 4.dp)
+            ) {
+                Icon(Icons.Filled.AutoAwesome, contentDescription = null, Modifier.size(16.dp))
+                Spacer(Modifier.width(6.dp))
+                Text("Generar nombre ficticio (API externa)")
+            }
             CampoValidado(
                 valor = estado.correo.valor,
                 onValorChange = viewModel::onCorreo,

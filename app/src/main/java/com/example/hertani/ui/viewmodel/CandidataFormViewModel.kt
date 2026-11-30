@@ -64,6 +64,22 @@ class CandidataFormViewModel(private val repository: CandidataRepository) : View
 
     fun mensajeMostrado() = _ui.update { it.copy(mensaje = null) }
 
+    fun generarNombreFicticio() {
+        viewModelScope.launch {
+            try {
+                val response = com.example.hertani.data.network.RandomUserClient.api.obtenerUsuarioAleatorio()
+                if (response.isSuccessful && response.body() != null) {
+                    val result = response.body()!!.results?.firstOrNull()
+                    val first = result?.name?.first ?: "Ana"
+                    val last = result?.name?.last ?: "Pérez"
+                    onNombre("$first $last")
+                }
+            } catch (e: Exception) {
+                _ui.update { it.copy(mensaje = "No se pudo obtener nombre de API externa") }
+            }
+        }
+    }
+
     private fun validarTodo(): Boolean {
         val s = _ui.value
         val validado = s.copy(
