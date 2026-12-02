@@ -10,8 +10,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object RetrofitClient {
-    // 10.0.2.2 apunta a localhost de la máquina host desde el Emulador de Android
-    private const val BASE_URL = "http://10.0.2.2:8080/"
+    // IP local de la computadora en la red Wi-Fi (para celular físico) o 10.0.2.2 (para Emulador)
+    private const val BASE_URL = "http://192.168.100.44:8080/"
 
     private val loggingInterceptor = HttpLoggingInterceptor().apply {
         level = HttpLoggingInterceptor.Level.BODY
